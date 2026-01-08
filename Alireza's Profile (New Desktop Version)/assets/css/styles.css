@@ -1,0 +1,1053 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+}
+
+:root {
+  --bg-color: #151f28;
+  --main-color: hsl(224, 89%, 60%);
+  --text-color: #333;
+  --second-text-color: #333;
+  --white-color: #fff;
+  --cover-color: linear-gradient(45deg, #00abf0, #006e9a);
+  --pages-color: linear-gradient(90deg, #fff, #ddd);
+  --border: 0.125rem solid #00abf0;
+  --box-shadow: 0 0 0.8rem rgba(0, 0, 0, 0.2);
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+.wrapper {
+  position: relative;
+  width: 66rem;
+  height: 45rem;
+  padding: 2rem;
+  perspective: 250rem;
+  animation: show-animate 2s forwards;
+}
+
+@keyframes show-animate {
+
+  0%,
+  30% {
+    opacity: 0;
+    transform: rotate(-20deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+/* تنظیمات کلی کاورها */
+.cover {
+  position: absolute;
+  /* top: 0;
+  left: 0; */
+  width: 495px;
+  height: 655px;
+  border-radius: .6rem 0 0 .6rem;
+  z-index: 100;
+  transition: transform .8s cubic-bezier(.645, .045, .355, 1);
+  transform-style: preserve-3d;
+  overflow: hidden;
+  /* حذف تصویر پس‌زمینه از کاور */
+  background: transparent;
+}
+
+/* لایه‌ای که تصویر شما روی آن قرار می‌گیرد */
+.cover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../img/profile(1).png') no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: inherit;
+  z-index: -1;
+  /* تصویر پشت صفحات قرار می‌گیرد */
+}
+
+/* افکت شیشه‌ای مات برای صفحه اول */
+.cover::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: inherit;
+  z-index: 1;
+}
+
+/* اصلاح بخش cover در styles.css */
+
+/* این را به این تغییر دهید: */
+.cover.cover-left {
+  z-index: -1;
+  display: none; /* جلد چپ در ابتدا مخفی */
+  visibility: hidden; /* اضافه کردن این خط */
+  opacity: 0; /* اضافه کردن این خط */
+}
+
+/* این را به این تغییر دهید: */
+.cover.cover-right {
+  left: 50%;
+  border-radius: 0 .6rem .6rem 0;
+  transform-origin: left;
+  overflow: hidden;
+  cursor: pointer; /* نشانگر دست برای قابلیت کلیک */
+  /* تضمین می‌کند که فقط تصویر نیمه راست نمایش داده شود */
+  background-position: right center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* اضافه کردن این قانون در انتهای فایل: */
+.cover.cover-left::before {
+  display: none; /* در حالت اولیه تصویر جلد چپ نمایش داده نشود */
+}
+
+.book.opened .cover.cover-left::before {
+  display: block; /* وقتی کتاب باز شد، تصویر جلد چپ نمایش داده شود */
+}
+
+/* تنظیم موقعیت عکس برای جلد سمت راست */
+.cover.cover-right::before {
+  background-position: right;
+}
+
+/* حذف افکت شیشه‌ای از کاور راست قبل از باز شدن */
+.cover.cover-right::after {
+  display: none;
+}
+
+/* وقتی کتاب باز شد (کلاس turn اضافه شد) */
+.cover.cover-right.turn {
+  z-index: -1;
+  transform: rotateY(180deg);
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  perspective: 250rem;
+  
+  /* تغییر جدید: مخفی کردن اولیه صفحات */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.visible-element {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.book .book-page {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: var(--pages-color);
+  box-shadow: 0 0 .6rem rgba(0, 0, 0, 0.1);
+  display: flex;
+  padding: 2rem;
+}
+
+.book-page.page-left {
+  box-shadow: -.6rem .6rem .6rem rgba(0, 0, 0, 0.1);
+  /* افکت شیشه‌ای برای صفحه چپ */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+/* Profile Page */
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.profile-page img {
+  max-width: 180px;
+  border-radius: 20%;
+  border: 0.25rem solid var(--main-color);
+  margin-bottom: .8rem;
+}
+
+.profile-page h1 {
+  font-size: 2.7rem;
+  line-height: 1;
+}
+
+.profile-page h3 {
+  color: var(--main-color);
+  font-size: 1.5rem;
+}
+
+.profile-page .social-media {
+  margin: .6rem .8rem;
+}
+
+.profile-page .social-media a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: var(--border);
+  border-radius: 50%;
+  font-size: 1.3rem;
+  color: var(--main-color);
+  margin: 0 .2rem;
+  transition: .5s;
+}
+
+.profile-page .social-media a:hover {
+  background-color: var(--main-color);
+  color: var(--white-color);
+}
+
+.profile-page p {
+  text-align: center;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.profile-page .btn-box {
+  margin-top: 1.2rem;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 9.5rem;
+  height: 3rem;
+  background: var(--main-color);
+  border: var(--border);
+  border-radius: .3rem;
+  font-size: 1rem;
+  color: var(--white-color);
+  font-weight: 500;
+  margin: 0 0.5rem;
+  transition: .5s;
+  cursor: pointer;
+}
+
+.btn-box .btn:nth-child(2) {
+  background: transparent;
+  color: var(--main-color);
+}
+
+.btn-box .btn:nth-child(1):hover {
+  background: transparent;
+  color: var(--main-color);
+}
+
+.btn-box .btn:nth-child(2):hover {
+  background: var(--main-color);
+  color: var(--white-color);
+}
+
+/* Pages Logic */
+.book-page.page-right {
+  position: absolute;
+  right: 0;
+  transform-style: preserve-3d;
+  transform-origin: left;
+  transition: transform 1s cubic-bezier(.645, .045, .355, 1);
+}
+
+.book-page.page-right.turn {
+  transform: rotateY(-180deg);
+}
+
+.book-page .page-front,
+.book-page .page-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--pages-color);
+  padding: 1.5rem 2rem;
+}
+
+.book-page .page-front {
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.book-page .page-back {
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+/* About / Work Boxes */
+.workeduc-box {
+  border-left: var(--border);
+  margin-top: 1rem;
+}
+
+.workeduc-box .workeduc-content {
+  position: relative;
+  padding-left: 1.6rem;
+  padding-bottom: 1.2rem;
+}
+
+.workeduc-box .workeduc-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -0.65rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  background: var(--main-color);
+}
+
+.workeduc-content .year {
+  color: var(--main-color);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.workeduc-content h3 {
+  font-size: 1.4rem;
+  margin: .3rem 0;
+}
+
+.workeduc-content p {
+  font-size: 1.15rem;
+  text-align: justify;
+}
+
+.number-page {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 600;
+}
+
+.nextprev-btn {
+  position: absolute;
+  bottom: .9rem;
+  right: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  font-size: 2rem;
+  color: var(--second-text-color);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: .5s;
+}
+
+.nextprev-btn:hover {
+  color: var(--main-color);
+}
+
+.nextprev-btn.back {
+  left: 1.5rem;
+}
+
+/* Skills */
+.skills-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.skills-box .skills-content {
+  flex: 1 1 100%;
+}
+
+.skills-content h3 {
+  font-size: 1.3rem;
+  margin-bottom: .6rem;
+}
+
+.skills-content .content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .8rem;
+}
+
+.skills-content .content span {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 6rem;
+  height: 5rem;
+  border: var(--border);
+  border-radius: .3rem;
+  font-weight: 600;
+  transition: .3s ease;
+  text-align: center;
+}
+
+.skills-content .content span:hover {
+  box-shadow: var(--box-shadow);
+}
+
+.skills-content .content span i {
+  color: var(--main-color);
+  font-size: 2.5rem;
+  margin-bottom: 5px;
+}
+
+/* Portfolio */
+.portfolio-box .img-box {
+  display: flex;
+  width: 100%;
+  height: 15rem;
+  border-radius: .5rem;
+  border: var(--border);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.portfolio-box .img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s ease;
+}
+
+.portfolio-box .img-box:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-box .info-box h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.portfolio-box .btn-box {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+/* Contact Form */
+/* ===== CONTACT =====*/
+.contact__input {
+  width: 100%;
+  font-size: var(--normal-font-size);
+  font-weight: var(--font-semi);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1.5px solid var(--second-color);
+  outline: none;
+  margin-bottom: var(--mb-4);
+}
+
+/* استایل فیلد دارای خطا */
+.contact__input.error {
+  border-color: #ff4d4d !important;
+  border-width: 2px !important;
+}
+
+.contact__button {
+  display: block;
+  border: none;
+  outline: none;
+  font-size: var(--normal-font-size);
+  cursor: pointer;
+  margin-left: auto;
+}
+
+/* تنظیم ارتفاع textarea */
+textarea.field {
+  min-height: 150px;
+  resize: vertical;
+  padding-top: 1.8rem;
+  /* فضای بیشتر برای label */
+}
+
+/* حذف outline پیش‌فرض مرورگر */
+.field:focus-visible {
+  outline: none;
+}
+
+/* ساختار کلی فیلدها */
+.input-group {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.contact__input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+}
+
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #777;
+  font-size: 1rem;
+  background: #fff;
+  padding: 0 4px;
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
+
+/* وقتی کاربر درون باکس کلیک می‌کند یا مقدار دارد */
+.contact__input:focus+label,
+.contact__input:not(:placeholder-shown)+label {
+  top: -10px;
+  left: 10px;
+  font-size: 0.8rem;
+  color: #2196f3;
+  /* رنگ آبی تم */
+}
+
+/* استایل پیام خطا */
+.error-message {
+  color: #ff4d4d;
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: none;
+  margin-top: 5px;
+  text-align: left;
+  padding-left: 5px;
+  transition: all 0.3s ease;
+}
+
+/* نمایش انیمیشنی پیام خطا */
+@keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+}
+
+.error-message[style*="display: block"] {
+  animation: slideDown 0.3s ease forwards;
+}
+
+/* استایل لیبل برای فیلد دارای خطا */
+.contact__input.error + label {
+    color: #ff4d4d !important;
+}
+
+/* هنگام فوکوس روی فیلد دارای خطا */
+.contact__input.error:focus {
+  box-shadow: 0 0 0 2px rgba(255, 77, 77, 0.2);
+}
+
+/* ترفند برای نمایش placeholder در فیلدهای textarea */
+#message:empty::before {
+  content: '';
+}
+
+/* تنظیمات ریسپانسیو برای فرم */
+@media (max-width: 768px) {
+    .contact__input {
+      font-size: 0.9rem;
+      padding: 10px;
+    }
+    
+    .error-message {
+      font-size: 0.75rem;
+    }
+}
+
+/* حذف اعداد از spinner در input های number */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+.back-profile {
+  position: absolute;
+  bottom: 1.2rem;
+  right: 2rem;
+  width: 2rem;
+  height: 2rem;
+  background: transparent;
+  border: var(--border);
+  border-radius: .3rem;
+  font-size: 1.1rem;
+  color: var(--main-color);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  transition: .5s;
+}
+
+.back-profile:hover {
+  background: var(--main-color);
+  color: var(--white-color);
+}
+
+.back-profile p {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(.5);
+  font-size: 1rem;
+  opacity: 0;
+  transition: .5s;
+  color: var(--main-color);
+}
+
+.back-profile:hover p {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  top: -1.8rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .wrapper {
+    width: 90%;
+    height: auto;
+    padding: 0;
+  }
+
+  .book {
+    height: auto;
+    min-height: 500px;
+  }
+}
+
+/* Project Popup Styles */
+.project-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 20px;
+}
+
+.popup-content {
+  background: var(--white-color);
+  width: 100%;
+  max-width: 800px;
+  padding: 2rem;
+  border-radius: 1rem;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.popup__close {
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+  font-size: 2.5rem;
+  cursor: pointer;
+  color: var(--main-color);
+}
+
+.popup__title {
+  margin-bottom: 1.5rem;
+  color: var(--bg-color);
+}
+
+.popup__gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.popup__media {
+  width: 100%;
+  max-width: 350px;
+  border-radius: 0.5rem;
+  box-shadow: var(--box-shadow);
+  object-fit: cover;
+}
+
+.popup__description {
+  line-height: 1.6;
+  color: var(--second-text-color);
+}
+
+/* Project List Styles */
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 5px;
+}
+
+.project-item {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--second-text-color);
+  position: relative;
+  transition: color 0.3s;
+  font-size: 0.95rem;
+}
+
+.project-item:hover {
+  color: var(--main-color);
+}
+
+/* افکت خط زیرین برای پروژه فعال */
+.project-item.active-project {
+  color: var(--main-color);
+}
+
+.project-item.active-project::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: var(--main-color);
+  left: 0;
+  bottom: -2px;
+}
+
+/* اطمینان از اینکه پاپ‌آپ روی همه چیز قرار می‌گیرد */
+.project-popup {
+  z-index: 10000 !important;
+}
+
+/* تنظیمات پایه آیکون‌ها در دکمه */
+.btn i {
+  font-size: 1.2rem;
+  transition: .3s;
+}
+
+/* مخفی کردن آیکون هوور در حالت عادی */
+.btn .icon-hover {
+  display: none;
+}
+
+/* حالت هوور دکمه Call Me */
+.btn-call:hover .icon-default {
+  display: none;
+}
+
+.btn-call:hover .icon-hover {
+  display: inline-block;
+  animation: phoneWobble 0.5s infinite;
+}
+
+/* حالت هوور دکمه Contact Me */
+.btn-contact:hover .icon-default {
+  display: none;
+}
+
+.btn-contact:hover .icon-hover {
+  display: inline-block;
+}
+
+/* انیمیشن لرزش تلفن */
+@keyframes phoneWobble {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  25% {
+    transform: rotate(15deg);
+  }
+
+  50% {
+    transform: rotate(0deg);
+  }
+
+  75% {
+    transform: rotate(-15deg);
+  }
+
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* ==================== SEND BUTTON ANIMATION ==================== */
+
+/* تنظیمات پایه دکمه */
+.btn-send {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--main-color);
+  transition: color 0.5s;
+}
+
+/* لایه سفیدی که هنگام هوور از سمت چپ می‌آید (مشابه Call Me) */
+.btn-send::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: var(--white-color);
+  z-index: -1;
+  transition: width 0.5s ease;
+}
+
+/* حالت هوور دکمه */
+.btn-send:hover {
+  color: var(--main-color) !important;
+  border: var(--border);
+}
+
+/* پر شدن لایه سفید در پس‌زمینه */
+.btn-send:hover::before {
+  width: 100%;
+}
+
+/* --- بخش آیکون‌ها (بدون تغییر در انیمیشن flyPlane) --- */
+.btn-send .icon-hover {
+  display: none;
+}
+
+.btn-send:hover .icon-default {
+  display: none;
+}
+
+.btn-send:hover .icon-hover {
+  display: inline-block;
+  animation: flyPlane 0.6s ease-in-out forwards;
+  color: var(--main-color);
+}
+
+/* انیمیشن پرواز موشک کاغذی */
+@keyframes flyPlane {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-2px, 2px);
+    /* کمی عقب‌خیز */
+  }
+
+  100% {
+    transform: translate(4px, -4px);
+    /* پرواز به سمت بالا و راست */
+  }
+}
+
+/* ==================== THANK YOU PAGE (Page 5) ==================== */
+.thankyou-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+  padding: 2rem;
+}
+
+.typing-text {
+  font-size: 2.4rem;
+  color: #333;
+  font-weight: 700;
+  min-height: 80px;
+  display: inline-block;
+  position: relative;
+  line-height: 1.2;
+}
+
+/* Cursor effect - دقیقا بعد از متن */
+.typing-text::after {
+  content: '|';
+  color: #333;
+  animation: blink 0.7s infinite;
+  position: relative;
+  display: inline-block;
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Emoji animation */
+.emoji-animation {
+  font-size: 4rem;
+  margin-top: 2rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .typing-text {
+    font-size: 1.8rem;
+  }
+
+  .emoji-animation {
+    font-size: 3rem;
+  }
+}
+
+/* ==================== PAGE 6 & 7 LOGIC ==================== */
+
+/* ۱. تنظیم تصویر روی جلد اصلی (زیر صفحات) */
+.cover.cover-right {
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  box-shadow: 0 0 .6rem rgba(0, 0, 0, 0.1);
+  /* این باعث می‌شود وقتی صفحه ۶ شیشه‌ای است، این عکس از زیرش دیده شود */
+}
+
+/* تنظیم موقعیت عکس برای جلد سمت راست */
+.cover.cover-right::before {
+  background-position: right;
+}
+
+/* ۲. شیشه‌ای کردن صفحه ۶ - مثل صفحه ۱ */
+#turn-3 .page-front {
+  /* پس‌زمینه شفاف با افکت شیشه‌ای مات - دقیقاً مثل cover::after */
+  background: url('../img/profile(1).png') no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+#turn-3 .page-front::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  border-radius: inherit;
+  z-index: -2;
+}
+
+/* برای خوانایی متن روی شیشه */
+#turn-3 .page-front .typing-text,
+#turn-3 .page-front h1 {
+  color: var(--text-color);
+  /* متن تیره */
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+/* ۳. تنظیم صفحه ۷ (که نباید محتوای سفید داشته باشد و باید خودِ عکس باشد) */
+#turn-3 .page-back {
+  /* قرار دادن همان تصویر به عنوان پس‌زمینه صفحه ۷ */
+  background: url('../img/profile(1).png') no-repeat;
+  background-size: cover;
+  background-position: center;
+
+  /* تنظیم بوردر یا حذف آن برای یکدست شدن */
+  border: none;
+  box-shadow: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ۴. استایل دکمه بازگشت در صفحه ۷ */
+#turn-3 .page-back .back-profile {
+  /* استایل شیشه‌ای برای دکمه تا روی عکس زیبا باشد */
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid #fff;
+  color: #fff;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  width: 3rem;
+  /* کمی بزرگتر */
+  height: 3rem;
+  border-radius: 50%;
+  /* دکمه گرد */
+  transition: 0.3s;
+}
+
+#turn-3 .page-back .back-profile:hover {
+  background: #fff;
+  color: var(--main-color);
+  transform: scale(1.1);
+}
+
+#turn-3 .page-back .back-profile p {
+  color: inherit;
+}
+
+#turn-3 .page-back .back-profile i {
+  font-size: 1.5rem;
+  color: inherit;
+}

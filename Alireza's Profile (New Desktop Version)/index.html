@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alireza's Portfolio Book</title>
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@v10/font/simple-icons.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="cover cover-left"></div>
+        <div class="cover cover-right"></div>
+
+        <div class="book">
+            <div class="book-page page-left">
+                <div class="profile-page">
+                    <img src="assets/img/perfil.png" alt="Alireza" style="background: white;" />
+                    <h1>Alireza</h1>
+                    <h3>Web Designer & Developer</h3>
+
+                    <div class="social-media">
+                        <a href="https://www.linkedin.com/in/alireza-akhoondi2001"><i class="bx bxl-linkedin"></i></a>
+                        <a href="https://t.me/alireza_egn"><i class="bx bxl-telegram"></i></a>
+                        <a href="https://instagram.com/alireza_egn"><i class="bx bxl-instagram"></i></a>
+                        <a href="https://github.com/AlirezaAk2001"><i class="bx bxl-github"></i></a>
+                    </div>
+
+                    <div class="btn-box">
+                        <a href="tel:09024009061" class="btn btn-call">
+                            <i class="bx bxs-phone icon-default" style="margin-right: 2px; margin-top: 1px;"></i>
+                            <i class="bx bx-phone-call icon-hover" style="margin-right: 2px; margin-top: 1px;"></i>
+                            Call Me
+                        </a>
+                        <a href="#" class="btn btn-contact contact-me">
+                            <i class="bx bxs-envelope icon-default" style="margin-right: 2px; margin-top: 1px;"></i>
+                            <i class="bx bx-envelope-open icon-hover" style="margin-right: 2px; margin-top: 1px;"></i>
+                            Contact Me!
+                        </a>
+                    </div>
+                    <span class="number-page">1</span>
+                </div>
+            </div>
+
+            <div class="book-page page-right turn" id="turn-1">
+                <div class="page-front">
+                    <h1 class="title">About Me</h1>
+
+                    <div class="workeduc-box">
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-user"></i>Biography</span>
+                            <h3>I'm Alireza</h3>
+                            <p>
+                                I am a Software developer and Full-Stack solutions and have been working with HTML, CSS,
+                                and JS for about 3 years
+                                and have been working with React and VueJS frameworks for about 2 years.
+                            </p>
+                        </div>
+
+                        <div class="workeduc-content">
+                            <span class="year"><i class="bx bxs-bulb"></i>Interests</span>
+                            <h3>Passion for Code</h3>
+                            <p>
+                                I love Front-End challenges and along with project development, I like to improve my
+                                knowledge in related fields.
+                                I also have some familiarity with Python and C#.
+                            </p>
+                        </div>
+                    </div>
+                    <span class="number-page">2</span>
+                    <span class="nextprev-btn" data-page="turn-1">
+                        <i class="bx bx-chevron-right"></i>
+                    </span>
+                </div>
+
+                <div class="page-back">
+                    <h1 class="title">My Skills</h1>
+
+                    <div class="skills-box">
+                        <div class="skills-content">
+                            <h3>Front-End</h3>
+                            <div class="content">
+                                <span><i class="bx bxl-html5"></i> HTML5</span>
+                                <span><i class="bx bxl-css3"></i> CSS3</span>
+                                <span><i class="bx bxl-javascript"></i> JS</span>
+                                <span><i class="bx bxl-react"></i> React</span>
+                                <span><i class="si si-nextdotjs" style="color: var(--main-color);"></i> NextJS</span>
+                                <span><i class="bx bxl-tailwind-css"></i> Tailwind</span>
+                                <span><i class="bx bxl-vuejs"></i> VueJS</span>
+                                <span><i class="si si-vuetify"></i> Vuetify</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="number-page">3</span>
+                    <span class="nextprev-btn back" data-page="turn-1">
+                        <i class="bx bx-chevron-left"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="book-page page-right turn" id="turn-2">
+                <div class="page-front">
+                    <h1 class="title">Latest Projects</h1>
+
+                    <div class="portfolio-box">
+                        <div class="img-box work__img" id="mainProjectImg" data-project="project1"
+                            style="cursor: pointer; margin-bottom: 10px;">
+                            <img src="assets/img/g1.png" alt="Project Preview">
+                        </div>
+
+                        <div class="info-box">
+                            <div class="info-title">
+                                <h3>Key Projects</h3>
+                            </div>
+                            <div class="project-list">
+                                <span class="project-item active-project" data-target="project1">Lugx Gaming</span>
+                                <span class="project-item" data-target="project2">Online Game Shop</span>
+                                <span class="project-item" data-target="project3">Barista Cafe</span>
+                                <span class="project-item" data-target="project4">Vue SPA</span>
+                                <span class="project-item" data-target="project5">Orkideh Store</span>
+                            </div>
+                            <p
+                                style="font-size: 0.85rem; color: var(--second-text-color); margin-bottom: 10px; font-style: italic;">
+                                >Click on a project name to view its cover, then click the image for details.
+                            </p>
+                        </div>
+
+                        <div class="portfolio-box">
+                            <div class="github-exploration" style="margin-top: 20px; text-align: center;">
+                                <p
+                                    style="font-size: 0.85rem; color: var(--second-text-color); margin-bottom: 10px; font-style: italic;">
+                                    Want to see the source code and more experiments?
+                                    <br>
+                                    <b>Explore my repositories on GitHub!</b>
+                                </p>
+                                <div class="btn-box" style="justify-content: center; display: flex;">
+                                    <a href="https://github.com/AlirezaAk2001" class="btn">
+                                        <i class="bx bxl-github" style="margin-right: 5px;"></i>View Github
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <span class="number-page">4</span>
+                    <span class="nextprev-btn" data-page="turn-2">
+                        <i class="bx bx-chevron-right"></i>
+                    </span>
+                </div>
+
+                <div class="page-back">
+                    <h1 class="title">Contact Me!</h1>
+
+                    <section class="contact section" id="contact">
+                        <div class="contact__container bd-grid">
+                            <form class="contact__form" id="contactForm">
+                                <div class="input-group">
+                                    <input type="text" class="contact__input" name="user_name" id="user_name" required>
+                                    <label for="user_name">Name</label>
+                                    <small class="error-message"></small>
+                                </div>
+                                <div class="input-group">
+                                    <input type="email" class="contact__input" name="user_email" id="user_email" required>
+                                    <label for="user_email">Email</label>
+                                    <small class="error-message"></small>
+                                </div>
+                                <div class="input-group">
+                                    <textarea class="contact__input" name="message" id="message" cols="30" rows="10" required></textarea>
+                                    <label for="message">Message</label>
+                                    <small class="error-message"></small>
+                                </div>
+                                <button type="button" class="btn btn-send" id="contactSubmit">
+                                    <i class="bx bxs-paper-plane icon-default" style="margin-right: 2px; margin-top: 1px;"></i>
+                                    <i class="bx bx-paper-plane icon-hover" style="margin-right: 2px; margin-top: 1px;"></i>
+                                    Send Message
+                                </button>
+                            </form>
+                            <p id="formMessage" style="margin-top:10px; color:green;"></p>
+                        </div>
+                    </section>
+                    <span class="number-page">5</span>
+                    <span class="nextprev-btn back" data-page="turn-2">
+                        <i class="bx bx-chevron-left"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="book-page page-right turn" id="turn-3">
+                <div class="page-front">
+                    <div class="thankyou-page">
+                        <h1 class="typing-text" id="typingText"></h1>
+                        <div class="emoji-animation">✨</div>
+                    </div>
+
+                    <span class="number-page">6</span>
+                    <span class="nextprev-btn" data-page="turn-3">
+                        <i class="bx bx-chevron-right"></i>
+                    </span>
+                </div>
+
+                <div class="page-back">
+                    <a href="#" class="back-profile">
+                        <p>Profile</p>
+                        <i class="bx bxs-user"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="project-popup" id="projectPopup">
+        <div class="popup-content">
+            <span class="popup__close">&times;</span>
+            <h2 class="popup__title">Project Title</h2>
+            <div class="popup__gallery"></div>
+            <p class="popup__description"></p>
+        </div>
+    </div>
+
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/main.js"></script>
+</body>
+
+</html>
