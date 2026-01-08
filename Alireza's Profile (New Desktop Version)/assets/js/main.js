@@ -323,7 +323,7 @@ const projects = {
     },
     project5: {
         title: "Orkideh Sewing Machine Store",
-        description: "Online store for sewing machines.",
+        description: "Online store for buying, selling and repairing sewing machines and their accessories",
         cover: "assets/img/logo-sewing-1.png",
         media: ["assets/img/sewing.png", "assets/img/sewing1.mp4"]
     }

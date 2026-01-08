@@ -39,6 +39,7 @@ body {
   padding: 2rem;
   perspective: 250rem;
   animation: show-animate 2s forwards;
+  margin-top: -25px;
 }
 
 @keyframes show-animate {
